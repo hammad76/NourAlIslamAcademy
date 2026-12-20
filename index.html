@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nour Al-Islam Academy | Quran, Arabic & Islamic Sciences for Non-Arabic Speaking Children</title>
+    
+    <!-- Google Fonts: Inter for readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons (if needed, but minimized) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --primary: #00897B; /* Teal/Cyan */
+            --primary-dark: #00695C;
+            --accent: #FDD835; /* Golden/Yellow */
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --white: #ffffff;
+            --bg-light: #F3F4F6;
+            --bg-dark: #111827;
+            --container-width: 1200px;
+            --section-padding: 80px 0;
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--primary-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+        }
+		 
+		.btn-hero-2:hover {
+			background-color: var(--white);
+			color: var(--primary-dark) !important;
+            transform: translateY(-2px);
+		}
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--primary-dark) !important;
+			border: 2.5px solid !important;
+			border-color: var(--primary-dark)!important;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+			color: var(--white) !important;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .btn-accent:hover {
+            background-color: #FBC02D;
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 75px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(0, 137, 123, 0.9), rgba(0, 77, 64, 0.9)), url('https://images.unsplash.com/photo-1584286595398-a59f21d31342?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0 120px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* --- FEATURES / WHY CHOOSE --- */
+        .features {
+            padding: var(--section-padding);
+            background-color: var(--white);
+        }
+
+        .platform-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .platform-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: var(--radius);
+            background: var(--white);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #E0F2F1;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+		
+		/* --- PLATFORMS SECTION --- */
+		.platforms {
+            margin-top:-100px;
+        }
+
+        /* --- COURSES SECTION --- */
+        .courses {
+            padding: var(--section-padding);
+            background-color: var(--bg-light);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .course-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 25px;
+        }
+
+        .course-tag {
+            background-color: #E0F2F1;
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .course-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .course-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .course-link {
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .course-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- PRICING SECTION (Added from samples) --- */
+        .pricing {
+            padding: var(--section-padding);
+            background-color: var(--white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: var(--radius);
+            background: var(--white);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .pricing-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .pricing-card .price {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .pricing-card ul {
+            margin-bottom: 20px;
+        }
+
+        .pricing-card li {
+            margin-bottom: 10px;
+        }
+
+        /* --- METHODOLOGY / HOW IT WORKS --- */
+        .methodology {
+            padding: var(--section-padding);
+            background-color: var(--bg-light);
+        }
+
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .step-item {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: rgba(0, 137, 123, 0.1);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+
+        .step-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* --- CTA BANNER --- */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 80px 0;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-banner h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-dark);
+            color: #d1d5db;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover img {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+                transform: translateY(-150%);
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <img src="NourIslamLogoRectangle.png" alt="Nour Al-Islam Academy Logo">
+            </a>
+            
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#home">Home</a>
+                <a href="#courses">Courses</a>
+                <a href="#methodology">How It Works</a>
+                <a href="#pricing">Pricing</a>
+                <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*" class="btn btn-primary">Book Free Trial</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Learn Holy Quran, Arabic & Islamic Sciences Online for Children</h1>
+                <p>Specialized lessons for non-Arabic speaking children worldwide. Experienced teachers, flexible online classes via Zoom or Google Meet.</p>
+                <div class="hero-buttons">
+                    <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*" class="btn btn-accent">Book Free Trial</a>
+                    <a href="#courses" class="btn btn-hero-2" style="border: 2px solid white; color: white;">View Courses</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features & Platforms -->
+        <section class="features" id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose Nour Al-Islam Academy?</h2>
+                    <p>We make learning fun and effective for non-Arabic speaking children using interactive methods and certified teachers.</p>
+                </div>
+				
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Expert Teachers</h3>
+                        <p>Native Arabic speakers experienced in teaching children with patience and clear English communication.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Flexible Schedules</h3>
+                        <p>Classes available to fit your child's routine, serving families worldwide.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h3>Child-Friendly</h3>
+                        <p>Interactive lessons tailored for kids, with progress tracking and fun activities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+		<section class=" platforms features" id="about">
+			<div class="container">
+				<div class="section-title">
+					<h2>Platforms</h2>
+					<p>We are delivering online sessions via Zoom or Google Meet</p>
+				</div>
+				<!-- Platform Logos (Updated to actual images) -->
+				<div class="platform-logos">
+					<div class="platform-logo">
+						<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Zoom_Communications_Logo.svg/1280px-Zoom_Communications_Logo.svg.png?20220624045738" alt="Zoom Logo">
+					</div>
+					<div class="platform-logo">
+						<img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Google_Meet_icon_%282020%29.svg" alt="Google Meet Logo">
+					</div>
+				</div>
+			</div>
+		</section>
+        <!-- Courses Section -->
+        <section class="courses" id="courses">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Courses</h2>
+                    <p>Step-by-step programs designed for non-Arabic speaking children to build strong foundations.</p>
+                </div>
+
+                <div class="course-grid">
+                    <!-- Course 1 -->
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="images/course_quran.png" alt="Quran Reading">
+                        </div>
+                        <div class="course-content">
+                            <span class="course-tag">Holy Quran</span> <span class="course-tag">+4 Years</span>
+                            <h3>Quran Recitation</h3>
+                            <p>Learn correct pronunciation, Tajweed rules, and fluent reading of the Holy Quran.</p>
+                            <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20*Quran%20recitation%20course.*" class="course-link">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="images/course_language.png" alt="Arabic Language">
+                        </div>
+                        <div class="course-content">
+                            <span class="course-tag">Arabic Language</span> <span class="course-tag">+4 Years</span>
+                            <h3>Arabic Basics</h3>
+                            <p>Build vocabulary, grammar, and conversation skills to understand Quran and daily Arabic.</p>
+                            <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20*Arabic%20language%20course.*" class="course-link">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="images/course_islamics.png" alt="Islamic Studies">
+                        </div>
+                        <div class="course-content">
+                            <span class="course-tag">Islamic Knowledge</span> <span class="course-tag">+4 Years</span>
+                            <h3>Islamic Sciences</h3>
+                            <p>Lessons on Hadith, Seerah, and basic Fiqh, explained simply for young learners.</p>
+                            <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20*Islamic%20sciences%20course.*" class="course-link">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section (Added for simplicity, inspired by samples) -->
+        <section class="pricing" id="pricing">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Simple Pricing Plans</h2>
+                    <p>Affordable monthly options with flexible sessions. Start with a <b>free trial.</b></p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Basic Plan</h3> 
+                        <div class="price">$26<s style="color: #fa003f; font-size:0.75em;"> 40</s>/month</div>
+                        <ul>
+                            <li><span class="course-tag">8 sessions</span></li>
+                            <li><i class="fas fa-clock" style="color: var(--primary); border-radius: 50%;"></i> 30 min each</li>
+							<li><i class="fas fa-calendar" style="color: var(--primary); border-radius: 50%;"></i> 2 session/week</li>
+                            <li><i class="fas fa-child" style="color: var(--primary); border-radius: 50%;"></i> 1-on-1 teaching</li>
+							<li><i class="fas fa-check" style=" color: var(--primary); border-radius: 50%;"></i> progress report</li>
+                        </ul>
+                        <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20the%20*basic%20plan.*" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Standard Plan</h3>
+                        <div class="price">$36<s style="color: #fa003f; font-size:0.75em;"> 60</s>/month</div>
+                        <ul>
+                            <li><span class="course-tag">12 sessions</span></li>
+                            <li><i class="fas fa-clock" style="color: var(--primary); border-radius: 50%;"></i> 30 min each</li>
+							<li><i class="fas fa-calendar" style="color: var(--primary); border-radius: 50%;"></i> 3 session/week</li>
+                            <li><i class="fas fa-child" style="color: var(--primary); border-radius: 50%;"></i> 1-on-1 teaching</li>
+							<li><i class="fas fa-check" style=" color: var(--primary); border-radius: 50%;"></i> progress report</li>
+                        </ul>
+                        <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20the%20*standard%20plan.*" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Premium Plan</h3>
+                        <div class="price">$44<s style="color: #fa003f; font-size:0.75em;"> 80</s>/month</div>
+                        <ul>
+                            <li><span class="course-tag">16 sessions</span></li>
+                            <li><i class="fas fa-clock" style="color: var(--primary); border-radius: 50%;"></i> 30 min each</li>
+							<li><i class="fas fa-calendar" style="color: var(--primary); border-radius: 50%;"></i> 4 session/week</li>
+                            <li><i class="fas fa-child" style="color: var(--primary); border-radius: 50%;"></i> 1-on-1 teaching</li>
+							<li><i class="fas fa-check" style=" color: var(--primary); border-radius: 50%;"></i> progress report</li>
+                        </ul>
+                        <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20the%20*premium%20plan.*" class="btn btn-primary">Choose Plan</a>
+                    </div>
+					
+					<div class="pricing-card">
+                        <h3>Intensive Plan</h3>
+                        <div class="price">$52<s style="color: #fa003f; font-size:0.75em;"> 80</s>/month</div>
+                        <ul>
+                            <li><span class="course-tag">8 sessions</span></li>
+                            <li><i class="fas fa-clock" style="color: var(--primary); border-radius: 50%;"></i> 60 min each</li>
+							<li><i class="fas fa-calendar" style="color: var(--primary); border-radius: 50%;"></i> 2 session/week</li>
+                            <li><i class="fas fa-child" style="color: var(--primary); border-radius: 50%;"></i> 1-on-1 teaching</li>
+							<li><i class="fas fa-check" style=" color: var(--primary); border-radius: 50%;"></i> progress report</li>
+                        </ul>
+                        <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20the%20*intensive%20plan.*" class="btn btn-primary">Choose Plan</a>
+                    </div>
+					<div class="pricing-card">
+                        <h3>Silver Plan</h3>
+                        <div class="price">$50<s style="color: #fa003f; font-size:0.75em;"> 88</s>/month</div>
+                        <ul>
+                            <li><span class="course-tag">20 sessions</span></li>
+                            <li><i class="fas fa-clock" style="color: var(--primary); border-radius: 50%;"></i> 30 min each</li>
+							<li><i class="fas fa-calendar" style="color: var(--primary); border-radius: 50%;"></i> 5 session/week</li>
+                            <li><i class="fas fa-child" style="color: var(--primary); border-radius: 50%;"></i> 1-on-1 teaching</li>
+							<li><i class="fas fa-check" style=" color: var(--primary); border-radius: 50%;"></i> progress report</li>
+                        </ul>
+                        <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20the%20*silver%20plan.*" class="btn btn-primary">Choose Plan</a>
+                    </div>
+					<div class="pricing-card">
+                        <h3>Golden Plan</h3>
+                        <div class="price">$88<s style="color: #fa003f; font-size:0.75em;"> 160</s>/month</div>
+                        <ul>
+                            <li><span class="course-tag">16 sessions</span></li>
+                            <li><i class="fas fa-clock" style="color: var(--primary); border-radius: 50%;"></i> 60 min each</li>
+							<li><i class="fas fa-calendar" style="color: var(--primary); border-radius: 50%;"></i> 4 session/week</li>
+                            <li><i class="fas fa-child" style="color: var(--primary); border-radius: 50%;"></i> 1-on-1 teaching</li>
+							<li><i class="fas fa-check" style=" color: var(--primary); border-radius: 50%;"></i> progress report</li>
+                        </ul>
+                        <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20the%20*golden%20plan.*" class="btn btn-primary">Choose Plan</a>
+                    </div>	
+					<div class="pricing-card">
+                        <h3>Super Intensive Plan</h3>
+                        <div class="price">$140<s style="color: #fa003f; font-size:0.75em;"> 254</s>/month</div>
+                        <ul>
+                            <li><span class="course-tag">28 sessions</span></li>
+                            <li><i class="fas fa-clock" style="color: var(--primary); border-radius: 50%;"></i> 60 min each</li>
+							<li><i class="fas fa-calendar" style="color: var(--primary); border-radius: 50%;"></i> 7 session/week</li>
+                            <li><i class="fas fa-child" style="color: var(--primary); border-radius: 50%;"></i> 1-on-1 teaching</li>
+							<li><i class="fas fa-check" style=" color: var(--primary); border-radius: 50%;"></i> progress report</li>
+                        </ul>
+                        <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*%20%0AI%27m%20interested%20in%20the%20*super%20intensive%20plan.*" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="methodology" id="methodology">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>Easy steps to get your child started on their learning journey.</p>
+                </div>
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h4>Book Free Trial</h4>
+                        <p>Contact via WhatsApp to schedule a free session.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h4>Level Assessment</h4>
+                        <p>Teacher evaluates your child's needs for a tailored plan.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h4>Start Classes</h4>
+                        <p>Join live sessions on Zoom or Google Meet.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h4>Track Progress</h4>
+                        <p>Regular feedback to see improvements.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="cta-banner">
+            <div class="container">
+                <h2>Ready to Enroll Your Child?</h2>
+                <p style="margin-bottom: 30px; color: rgba(255,255,255,0.9);">Begin the journey with a free trial today.</p>
+                <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20want%20to%20book%20a%20*free%20session.*" class="btn btn-accent">Book Now</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <a href="#" class="logo" style="margin-bottom: 20px; display:block;">
+                            <img src="NourIslamLogoRectangleInverted.png" alt="Nour Al-Islam Academy Logo">
+                        </a>
+                        <p>Online Holy Quran, Arabic, and Islamic sciences for non-Arabic speaking children worldwide.</p>
+                        <div class="social-links">
+                            <!-- WhatsApp Logo -->
+                            <a href="https://api.whatsapp.com/send?phone=201070453151&text=I%20recently%20visited%20Nour%20Al-Islam%20Academy%20website%2C%20and%20I%20have%20some%20inquiries." class="social-btn" title="Chat on WhatsApp">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo">
+                            </a>
+                            <!-- Facebook Logo -->
+                            <a href="https://facebook.com/nourislamacademy" class="social-btn" title="Follow on Facebook"> <!-- Replace YOUR_FACEBOOK_PAGE -->
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook Logo">
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul style="line-height: 2;">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#courses">Courses</a></li>
+                            <li><a href="#pricing">Pricing</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <p>Contact via WhatsApp or Facebook for inquiries and bookings.</p>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Nour Al-Islam Academy. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
